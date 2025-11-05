@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BusVoyage — Demo</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* -----------------------------
+       Colors / Utility
+       -----------------------------*/
+        :root {
+            --bg: #0f1724;
+            /* dark navy */
+            --card: #0b1220;
+            --accent: #ff6b6b;
+            /* coral accent */
+            --accent-2: #7c5cff;
+            --muted: #9aa4b2;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-2: rgba(255, 255, 255, 0.02);
+            --radius: 14px;
+            --maxw: 1200px;
+            --fw: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--fw);
+            background: linear-gradient(180deg, #041022 0%, #071226 60%);
+            color: #e6eef6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+            padding-bottom: 60px;
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 36px
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 12px;
+            z-index: 40;
+            backdrop-filter: blur(6px);
+            background: linear-gradient(180deg, rgba(15, 20, 36, 0.45), rgba(15, 20, 36, 0.15));
+            margin: 12px auto 36px;
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(2, 6, 23, 0.6)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            margin: 0
+        }
+
+        nav ul {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        nav a:hover {
+            color: #fff
+        }
+
+        .cta {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(124, 92, 255, 0.12)
+        }
+
+        /* Hero */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1600&auto=format&fit=crop&crop=entropy');
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px;
+            padding: 56px 36px;
+            box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6);
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(3, 6, 10, 0.2), rgba(3, 6, 10, 0.6));
+            border-radius: 16px
+        }
+
+        .hero-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 32px;
+            align-items: center
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin: 0 0 18px;
+            line-height: 1.03;
+            letter-spacing: -0.02em
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin: 0 0 18px
+        }
+
+        /* Search card */
+        .card {
+            background: linear-gradient(180deg, var(--glass), transparent);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(6px)
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px
+        }
+
+        .field {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: inherit
+        }
+
+        .btn {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: white
+        }
+
+        /* Routes grid */
+        .routes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px
+        }
+
+        .route {
+            background: linear-gradient(180deg, var(--card), rgba(2, 6, 23, 0.6));
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: 0 6px 26px rgba(3, 8, 20, 0.6);
+            transform: translateY(0);
+            transition: transform .36s cubic-bezier(.2, .9, .3, 1), box-shadow .36s
+        }
+
+        .route:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 50px rgba(2, 6, 23, 0.6)
+        }
+
+        .route h3 {
+            margin: 0 0 6px
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* About */
+        .about {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            margin-top: 36px
+        }
+
+        .about img {
+            width: 360px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6)
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            padding: 28px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            color: var(--muted)
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: center
+        }
+
+        /* Small screens */
+        @media (max-width:980px) {
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+
+            .routes {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .about {
+                flex-direction: column
+            }
+
+            .about img {
+                width: 100%
+            }
+
+            nav ul {
+                display: none
+            }
+        }
+
+        @media (max-width:600px) {
+            .routes {
+                grid-template-columns: 1fr
+            }
+
+            .wrap {
+                padding: 16px
+            }
+
+            .nav {
+                padding: 8px 12px
+            }
+
+            .hero {
+                padding: 28px
+            }
+
+            .brand h1 {
+                font-size: 16px
+            }
+
+            .hero h2 {
+                font-size: 28px
+            }
+        }
+
+        /* Animations (subtle) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .3, 1)
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        /* Micro interactions */
+        .card .option {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .chip {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav">
+            <div class="brand">
+                <div class="logo">BV</div>
+                <div>
+                    <h1>BusVoyage</h1>
+                    <div style="font-size:12px;color:var(--muted)">Կոմֆորտ երթևեկություն</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#routes">Ուղղություններ</a></li>
+                    <li><a href="#about">Մեր մասին</a></li>
+                    <li><a href="#contacts">Կապ</a></li>
+                </ul>
+            </nav>
+            <div class="cta">Բացել տոմս</div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero reveal">
+            <div class="hero-grid">
+                <div>
+                    <h2>Բացահայտիր Հայաստանի ու շրջակա երկրների ապրանքային երթուղիները</h2>
+                    <p>Պարզ որոնում, արագ և հարմարային բնութագիր. գտիր ճիշտ ուղևորը և գնի տոմսը մի քանի քայլում.</p>
+                    <div style="display:flex;gap:12px;margin-top:16px;align-items:center">
+                        <div class="chip">Շատ ազատ</div>
+                        <div class="chip">Փոփոխել ժամ&nbsp;—&nbsp;Հեշտ</div>
+                    </div>
+                </div>
+
+                <aside class="card">
+                    <form id="searchForm">
+                        <div style="display:flex;gap:8px;margin-bottom:8px">
+                            <input class="field" name="from" placeholder="From — Օրինակ՝ Երևան" value="Երևան" />
+                            <input class="field" name="to" placeholder="To — Օրինակ՝ Գյումրի" value="Գյումրի" />
+                        </div>
+                        <div style="display:flex;gap:8px;margin-bottom:8px">
+                            <input class="field" name="date" type="date" />
+                            <select class="field" name="passengers">
+                                <option>1 ուղևոր</option>
+                                <option>2 ուղևոր</option>
+                                <option>3 ուղևոր</option>
+                            </select>
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <button class="btn primary" type="button">Buscar</button>
+                            <button class="btn" type="button">Մաքսիմում</button>
+                        </div>
+                    </form>
+                </aside>
+            </div>
+        </section>
+
+        <section id="routes" class="reveal">
+            <h3 style="margin:0 0 12px">Հատուկ առաջարկներ</h3>
+            <div class="routes">
+                <article class="route reveal">
+                    <h3>Երևան — Գյումրի</h3>
+                    <div class="meta">3 ժամ · երթուղի՝ ամեն օր · սկսվող գինը 400֏</div>
+                </article>
+                <article class="route reveal">
+                    <h3>Երևան — Հյուսիս</h3>
+                    <div class="meta">4 ժամ · VIP · սկսվող գինը 650֏</div>
+                </article>
+                <article class="route reveal">
+                    <h3>Երևան — Տաթև</h3>
+                    <div class="meta">5.5 ժամ · տեսարժանություններ · սկսվում է 1200֏</div>
+                </article>
+                <article class="route reveal">
+                    <h3>Երևան — Թбիլиси</h3>
+                    <div class="meta">Գիշերային ավտոբուս · 8 ժամ · սկսվում է 3200֏</div>
+                </article>
+                <article class="route reveal">
+                    <h3>Գյումրի — Հաղթանակ</h3>
+                    <div class="meta">Հարմար գրաֆիկ · 2 ժամ</div>
+                </article>
+                <article class="route reveal">
+                    <h3>Մասիս — Կապան</h3>
+                    <div class="meta">Այգաբուծական երթուղի · 3.5 ժամ</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="about reveal">
+            <div>
+                <h3>Մեր մասին</h3>
+                <p style="color:var(--muted)">BusVoyage — փորձառություն ուղևորների համար. անվտանգ և հարմար. մեր
+                    մեքենաները սպասարկվում են ժամացույցով և ապահովում են բարձր հարմարավետություն՝ երկար
+                    ուղևորությունների համար:</p>
+                <ul style="color:var(--muted)">
+                    <li>Առավել մրցակցային գներ</li>
+                    <li>Մասնագիտական վարորդներ</li>
+                    <li>Ժամանակին հասնել</li>
+                </ul>
+            </div>
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=900&auto=format&fit=crop&crop=entropy"
+                alt="bus" />
+        </section>
+
+        <section id="contacts" class="reveal" style="margin-top:28px">
+            <h3>Կապ մեզ հետ</h3>
+            <div style="display:flex;gap:16px;align-items:center;margin-top:12px">
+                <div class="card" style="flex:1">
+                    <p style="margin:0 0 8px;color:var(--muted)">Հեռախոս</p>
+                    <div style="font-weight:700">+374 10 123456</div>
+                </div>
+                <div class="card" style="flex:2">
+                    <p style="margin:0 0 8px;color:var(--muted)">Մակագրություն</p>
+                    <div
+                        style="height:140px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));display:flex;align-items:center;justify-content:center;color:var(--muted)">
+                        Map Placeholder</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <div class="footer-grid">
+            <div>
+                <strong>BusVoyage</strong>
+                <div style="color:var(--muted);font-size:13px">© 2025 — Демонстрация</div>
+            </div>
+            <div style="color:var(--muted);font-size:13px">Design demo — анимации реализованы на чистом CSS + небольшой
+                JS</div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll reveal for demo (no libraries)
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('show')
+            })
+        }, { threshold: 0.12 })
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el))
+
+        // Stagger reveal for route cards
+        const routes = document.querySelectorAll('.routes .reveal')
+        routes.forEach((r, i) => {
+            r.style.transitionDelay = (i * 80) + 'ms'
+        })
+
+        // Micro animation on search button
+        document.querySelector('.btn.primary').addEventListener('click', () => {
+            const btn = event.currentTarget
+            btn.animate([
+                { transform: 'translateY(0)' },
+                { transform: 'translateY(-6px)' },
+                { transform: 'translateY(0)' }
+            ], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)' })
+
+            // Fake result demo: highlight first route
+            const first = document.querySelector('.route')
+            if (first) {
+                first.animate([{ boxShadow: '0 6px 26px rgba(3,8,20,0.6)' }, { boxShadow: '0 20px 60px rgba(124,92,255,0.12)' }, { boxShadow: '0 6px 26px rgba(3,8,20,0.6)' }], { duration: 700 })
+            }
+        })
+    </script>
+</body>
+
+</html>
